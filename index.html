@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Norlene Go — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #fff7fb;
+      color: #6b2140;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px; position: relative; }
+    .frame {
+      pointer-events: none;
+      position: fixed;
+      inset: 12px;
+      border-radius: 22px;
+      border: 6px solid rgba(250,215,235,0.6);
+      z-index: 9;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .frame-charm {
+      pointer-events: none;
+      position: fixed;
+      inset: 12px;
+      z-index: 9;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 0 28px;
+      font-size:20px;
+      color: rgba(183, 77, 121, .18);
+      animation: floatSlow 6s linear infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(250,215,235,0.12); }
+      70% { box-shadow: 0 0 0 18px rgba(250,215,235,0.0); }
+      100% { box-shadow: 0 0 0 0 rgba(250,215,235,0.0); }
+    }
+    @keyframes floatSlow {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); background: rgba(255, 243, 248, 0.8); border-bottom: 1px solid rgba(250,215,235,0.8); }
+    nav { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1100px; margin:0 auto; padding:14px 20px; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo {
+      width:44px; height:44px; border-radius:10px;
+      background: linear-gradient(135deg,#ff7fbf,#ff5fa3);
+      display:flex; align-items:center; justify-content:center; color:white; font-weight:700;
+      box-shadow: 0 6px 18px rgba(255,95,163,0.16);
+    }
+    .nav-links { display:flex; gap:18px; align-items:center; color:#a02b5d; font-size:15px; }
+    .nav-links a { text-decoration:none; color:inherit; }
+    .cta { background:#ff6fa6; color:#fff; padding:8px 14px; border-radius:10px; text-decoration:none; display:inline-flex; gap:8px; align-items:center; font-size:14px; }
+    .hero { display:grid; grid-template-columns: 1fr; gap:20px; align-items:center; margin-top:24px; }
+    @media(min-width:900px){ .hero{ grid-template-columns: 2fr 1fr; } }
+    h1 { font-size:34px; line-height:1.02; color:#7b2a57; font-weight:800; }
+    p.lead { color:#8a2f57; margin-top:12px; max-width:720px; }
+    .hero-buttons { margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn-soft { background:#fff0f6; border:1px solid rgba(255,150,180,0.25); padding:10px 14px; border-radius:10px; color:#8a2f57; text-decoration:none; }
+    .aside-card { background:#fff; padding:18px; border-radius:16px; box-shadow: 0 10px 30px rgba(183,77,121,0.06); border:1px solid rgba(250,215,235,0.6); position:relative; overflow:hidden; }
+    .aside-top { display:flex; gap:14px; align-items:center; }
+    .avatar { width:72px;height:72px;border-radius:50%; background:linear-gradient(135deg,#ff92c9,#ff66a5); display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px; box-shadow:0 8px 24px rgba(255,102,165,0.14); }
+    .meta { font-weight:600; color:#5a1737; }
+    .meta-sub { font-size:13px; color:#b24674; margin-top:4px; }
+    .info-list { margin-top:12px; display:grid; gap:8px; color:#6b2140; font-size:14px; }
+    .info-item { display:flex; gap:8px; align-items:center; }
+    section { margin-top:36px; }
+    .section-title { font-size:20px; font-weight:700; color:#7b2a57; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+    .grid-2 { display:grid; grid-template-columns:1fr; gap:14px; }
+    @media(min-width:700px){ .grid-2{ grid-template-columns: repeat(2, 1fr); } }
+    .card { background:#fff; padding:14px; border-radius:12px; border:1px solid rgba(250,215,235,0.6); box-shadow:0 8px 18px rgba(183,77,121,0.03); }
+    .skill-item { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; transition: box-shadow .18s; }
+    .skill-item:hover { box-shadow: 0 8px 20px rgba(183,77,121,0.07); }
+    .experience { display:flex; flex-direction:column; gap:10px; }
+    .exp-heading { font-weight:700; color:#7b2a57; }
+    .exp-meta { font-size:13px; color:#b24674; }
+    ul.bullets { margin-top:8px; padding-left:18px; color:#7b2a57; }
+    .divider { position:relative; margin:46px 0; text-align:center; }
+    .divider:before { content:''; position:absolute; left:4%; right:4%; top:50%; height:2px; background:#ffdff0; transform:translateY(-50%); border-radius:4px; }
+    .divider .chip { position:relative; display:inline-flex; gap:8px; padding:8px 18px; border-radius:999px; background:#fff7fa; border:1px solid #ffdde9; z-index:2; font-weight:600; color:#b24674; box-shadow:0 6px 18px rgba(183,77,121,0.03); }
+    .contact-grid { display:grid; gap:14px; }
+    @media(min-width:900px){ .contact-grid{ grid-template-columns: 1fr 1fr; } }
+    label { display:block; font-size:13px; margin-bottom:6px; color:#8a2f57; }
+    input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #ffdfe8; background:#fff; outline:none; font-size:14px; color:#6b2140; }
+    button { background:#ff6fa6; color:white; border:0; padding:10px 14px; border-radius:10px; cursor:pointer; }
+    footer { text-align:center; color:#b24674; margin-top:28px; font-size:13px; }
+    .muted { color:#a64a77; font-size:14px; }
+    .gap { height:10px; }
+    .pulse { animation: pulse 3.4s ease-in-out infinite; }
+    .float { animation: floatSlow 5.5s ease-in-out infinite; }
+    .bounce { animation: floatSlow 3.8s linear infinite; }
+    @media (min-width:1000px){ .container { padding:48px 28px; } }
+  </style>
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="frame-charm" aria-hidden="true">🌸 ✿ 🎀 ✿ 🌸</div>
+  <header>
+    <nav>
+      <div class="brand">
+        <div class="logo">NG</div>
+        <div>
+          <div style="font-weight:700;color:#5a1737;">Norlene Go</div>
+          <div style="font-size:12px;color:#b24674;">General Virtual Assistant • Customer & Technical Support</div>
+        </div>
+      </div>
+      <div class="nav-links" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="mailto:norlenemarbebework@gmail.com" title="Email Norlene">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8.5l9 6 9-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Contact
+      </a>
+    </nav>
+  </header>
+  <main class="container" id="top">
+    <section id="about" class="hero" aria-labelledby="hero-heading">
+      <div>
+        <h1 id="hero-heading">Hi I'm Norlene.</h1>
+        <p class="lead">Customer Support & Helpdesk Specialist with 4+ years of experience in technical troubleshooting, ticket management, and client support. I help businesses run smoothly by managing appointments, resolving customer issues efficiently, and ensuring excellent client experiences. Adaptable, detail-oriented, and committed to delivering service excellence.</p>
+        <div class="hero-buttons">
+          <a class="btn-soft" href="#experience">View Experience</a>
+          <a class="btn-soft" href="/resume.pdf">Download Resume</a>
+        </div>
+      </div>
+      <aside class="aside-card">
+        <div style="position:absolute; top:-30px; left:-30px; width:120px; height:120px; background:rgba(255,175,200,0.12); border-radius:50%; filter:blur(24px);"></div>
+        <div class="aside-top">
+          <div class="avatar">NG</div>
+          <div>
+            <div class="meta">Norlene Go</div>
+            <div class="meta-sub">General Virtual Assistant</div>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-item"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l9 6 9-6" stroke="#b24674" stroke-width="1.25" fill="none" /></svg><span>+63 920 283 7906</span></div>
+          <div class="info-item"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9 6 9-6" stroke="#b24674" stroke-width="1.25" fill="none"/></svg><span>norlenemarbebework@gmail.com</span></div>
+          <div class="info-item"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 7 7 13 7 13s7-6 7-13c0-4-3-7-7-7z" fill="#ff6fa6"/></svg><span>Lapu-Lapu City, Cebu, Philippines</span></div>
+          <div class="info-item"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7h8M8 11h8M8 15h8" stroke="#b24674" stroke-width="1.25"/></svg><span>Available for part-time & freelance work</span></div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px;">
+          <a class="btn-soft" href="#contact">Hire me</a>
+          <a class="btn-soft" href="https://reallygreatsite.com" target="_blank">Website</a>
+        </div>
+      </aside>
+    </section>
+    <div class="divider" aria-hidden="true">
+      <div class="chip">🌸 ✿ 🎀 ✿ 🌸</div>
+    </div>
+    <section id="skills">
+      <div class="section-title">Skills & Tools</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">✿</div><div><strong>Customer Service & Technical Support</strong></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">⚙️</div><div><strong>Helpdesk & Ticketing Systems</strong><div class="muted">ServiceNow • Compulink • Kustomer</div></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">📅</div><div><strong>Appointment Scheduling & Calendar Management</strong></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">💬</div><div><strong>Communication & Conflict Resolution</strong></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">⏱️</div><div><strong>Time Management & Multitasking</strong></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-item"><div style="width:40px;height:40px;border-radius:8px;background:#fff0f6;display:flex;align-items:center;justify-content:center">🧰</div><div><strong>Tools</strong><div class="muted">Slack • Microsoft Teams • RingCentral • Asana • AWS</div></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="divider" aria-hidden="true"><div class="chip">🌸 ✿ 🎀 ✿ 🌸</div></div>
+    <section id="experience">
+      <div class="section-title">Experience</div>
+      <div class="experience">
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="exp-heading">Appointment Setter</div>
+              <div class="exp-meta">My Business Care Team — <em>May 2025 – Sept 2025</em></div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Managed appointment requests via phone, email, and web forms.</li>
+            <li>Maintained accurate scheduling across calendars to ensure availability alignment.</li>
+            <li>Sent confirmations and reminders, reducing missed appointments.</li>
+            <li>Handled rescheduling and cancellations promptly to ensure client satisfaction.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="exp-heading">Helpdesk (Freelance)</div>
+              <div class="exp-meta">Freelance — <em>Feb 2024 – Mar 2025</em></div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Monitored Jaspersoft & AxFin systems for report generation and financial transactions.</li>
+            <li>Created and prioritized tickets for system issues, reducing downtime.</li>
+            <li>Identified critical alerts and escalated P1–P3 issues to support teams.</li>
+            <li>Ensured timely reporting to track system health and performance.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="exp-heading">Customer & Technical Support Representative</div>
+              <div class="exp-meta">Concentrix — <em>2021 – 2023</em></div>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li>Assisted 50+ customers daily with technical issues via phone and email.</li>
+            <li>Delivered clear guidance to resolve technical problems, achieving high satisfaction scores.</li>
+            <li>Built strong client relationships by addressing concerns promptly.</li>
+            <li>Reduced ticket escalations by 15% through proactive troubleshooting.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <div class="divider" aria-hidden="true"><div class="chip">🌸 ✿ 🎀 ✿ 🌸</div></div>
+    <section id="contact">
+      <div class="section-title">Get in touch</div>
+      <div class="contact-grid">
+        <div class="card">
+          <div style="font-weight:700;color:#7b2a57;">Let's talk</div>
+          <p class="muted" style="margin-top:8px;">I’m available for freelance and part-time roles. Tell me about your project or the role you’re hiring for and I’ll get back to you promptly.</p>
+          <div style="margin-top:12px;">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6" stroke="#b24674" stroke-width="1.25" fill="none"/></svg><a href="mailto:norlenemarbebework@gmail.com">norlenemarbebework@gmail.com</a></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 7 7 13 7 13s7-6 7-13c0-4-3-7-7-7z" fill="#ff6fa6"/></svg><a href="tel:+639202837906">+63 920 283 7906</a></div>
+            <div style="display:flex;gap:8px;align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 7h8" stroke="#b24674" stroke-width="1.25"/></svg><span>Lapu-Lapu City, Cebu, Philippines</span></div>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="cta" href="mailto:norlenemarbebework@gmail.com?subject=Work%20Inquiry">Email Me</a>
+          </div>
+        </div>
+        <form id="contactForm" class="card" onsubmit="return handleContact(event)">
+          <div style="font-weight:700;color:#7b2a57;">Quick message</div>
+          <div style="margin-top:12px;">
+            <label for="name">Your name</label>
+            <input id="name" name="name" required placeholder="Your name">
+            <div class="gap"></div>
+            <label for="email">Your email</label>
+            <input id="email" type="email" name="email" required placeholder="Your email">
+            <div class="gap"></div>
+            <label for="message">How can I help?</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button type="submit">Send message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+    <footer>
+      © <span id="year"></span> Norlene Go — References available upon request
+    </footer>
+  </main>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleContact(e){
+      e.preventDefault();
+      const form = e.currentTarget || document.getElementById('contactForm');
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message);
+      window.location.href = 'mailto:norlenemarbebework@gmail.com?subject=' + subject + '&body=' + body;
+      return false;
+    }
+  </script>
+</body>
+</html>
